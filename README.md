@@ -1,116 +1,165 @@
 # Simple Linear Regression: Radio Promotion Budget vs. Sales
 
-## Project Overview
+[![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![Statistics](https://img.shields.io/badge/Focus-Statistical%20Analysis-6f42c1)]()
 
-This project uses **Simple Linear Regression** to examine the relationship between a company's radio promotion budget and the sales generated from its marketing campaigns.
+A small applied statistics project exploring whether **radio promotion spend is linearly associated with sales**. The analysis uses Python and an Ordinary Least Squares (OLS) simple linear regression model.
 
-The analysis focuses on one business question:
+---
 
-> Is there a statistically significant relationship between the amount spent on radio promotion and sales?
+## 1. Business Question
 
-The goal is to understand the direction and strength of this relationship and assess whether radio promotion budget can be used as a predictor of sales.
+A marketing team wants to understand how radio promotion investment relates to sales.
 
-## Business Context
+**Question:** Is radio promotion budget a statistically significant predictor of sales in this dataset?
 
-The dataset contains information about marketing campaigns across different channels, including TV, radio, and social media. It also includes the type of influencer involved in a campaign and the resulting sales.
+The project examines the relationship between:
 
-For this analysis, the **Radio** promotion budget is used as the independent variable (`X`), while **Sales** is the dependent variable (`Y`).
+- **Independent variable (X):** Radio promotion budget
+- **Dependent variable (Y):** Sales
 
-## Tools & Libraries
+Other campaign fields in the dataset include TV promotion level, social media budget, and influencer category. They are explored during EDA but are not included as predictors in this simple linear regression model.
 
-- Python
-- Pandas – data loading and preparation
-- Matplotlib – data visualization
-- Seaborn – exploratory analysis and regression plots
-- Statsmodels – Ordinary Least Squares (OLS) regression
+## 2. Dataset
 
-## Project Workflow
+The dataset, `marketing_sales_data.csv`, is included in this repository.
 
-1. **Data loading and exploration**
-   - Loaded the marketing sales dataset using Pandas.
-   - Reviewed the dataset structure and variables.
-   - Checked for missing values and removed rows containing missing data.
+| Item | Description |
+|---|---|
+| Original observations | 572 rows |
+| Columns | 5 |
+| Missing-data rows | 3 |
+| Rows used after removing missing values | 569 |
+| Predictor | Radio |
+| Target | Sales |
 
-2. **Exploratory Data Analysis**
-   - Used pair plots to explore relationships between variables.
-   - Examined the relationship between Radio promotion budget and Sales.
-   - Observed a positive, approximately linear association.
+The three rows containing missing values were removed before modelling using `dropna()`.
 
-3. **Model building**
-   - Selected the `Radio` and `Sales` columns.
-   - Defined the regression formula: `Sales ~ Radio`.
-   - Built and fitted a Simple Linear Regression model using Statsmodels OLS.
+## 3. Tools & Libraries
 
-4. **Model evaluation and assumption checks**
-   - Reviewed the OLS regression summary.
-   - Examined the regression line and scatter plot.
-   - Checked residual normality using a histogram and Q-Q plot.
-   - Examined residuals against fitted values to assess patterns and homoscedasticity.
+- **Python** – analysis
+- **Pandas** – data loading and cleaning
+- **Matplotlib** and **Seaborn** – exploratory visualisation and diagnostic plots
+- **Statsmodels** – OLS regression and statistical inference
+- **Jupyter Notebook** – interactive analysis
 
-## Key Results
+## 4. Analysis Workflow
 
-The fitted regression model produced the following coefficients:
+1. **Load and inspect the data**
+   - Review the dataset dimensions, columns, and sample records.
+   - Identify missing values and inspect affected rows.
+2. **Clean the data**
+   - Remove the three observations containing missing values.
+3. **Explore relationships**
+   - Use pair plots and a scatter plot to inspect variable relationships.
+   - Focus on the relationship between Radio and Sales.
+4. **Fit the regression model**
+   - Specify the model as `Sales ~ Radio`.
+   - Fit an Ordinary Least Squares (OLS) model using Statsmodels.
+5. **Interpret and diagnose**
+   - Interpret the intercept, slope, p-value, and confidence interval.
+   - Inspect residual plots, a residual histogram, and a Q-Q plot.
 
-| Measure | Result |
+## 5. Model Results
+
+The fitted model reports the following estimates:
+
+| Metric | Result |
 |---|---:|
 | Intercept | 41.5326 |
-| Slope (Radio coefficient) | 8.1733 |
+| Radio coefficient (slope) | 8.1733 |
 | 95% confidence interval for slope | 7.791 to 8.555 |
-| p-value | 0.000 (rounded in the model output) |
+| p-value for slope | < 0.001 |
 
-### Regression Equation
+### Regression equation
 
-```
+```text
 Predicted Sales = 41.5326 + (8.1733 × Radio Promotion Budget)
 ```
 
 ### Interpretation
 
-The positive slope indicates that Radio promotion budget and Sales move in the same direction in this dataset.
+- **Intercept (41.5326):** The model's estimated sales when the radio promotion budget is zero.
+- **Slope (8.1733):** For each one-unit increase in radio promotion budget, the model estimates an average increase of approximately 8.1733 units in sales.
+- **p-value (< 0.001):** There is strong statistical evidence that the slope differs from zero in this dataset.
+- **95% confidence interval (7.791 to 8.555):** The interval is entirely positive, supporting a positive linear association.
 
-Based on the fitted model, a one-unit increase in Radio promotion budget is associated with an estimated **8.1733-unit increase in Sales**, on average.
+The notebook interprets the budget and sales values in millions of dollars. Under that unit convention, a $1 million increase in radio promotion budget is associated with an estimated $8.1733 million increase in sales.
 
-The notebook interprets the budget and sales values in millions of dollars. Therefore, under that unit interpretation, an additional $1 million in radio promotion budget is associated with an estimated $8.1733 million increase in sales.
+> **Important:** This is an association, not proof that increasing radio spend causes sales to increase. Other campaign factors may influence sales and are not controlled for in this one-predictor model.
 
-The reported p-value is rounded to 0.000, indicating a very small p-value (below 0.001 at the displayed precision). This provides evidence against the null hypothesis that the regression slope is zero. The 95% confidence interval for the slope (7.791 to 8.555) is also entirely positive.
+## 6. Regression Assumption Checks
 
-## Linear Regression Assumptions
+The notebook uses visual diagnostics to assess key assumptions:
 
-The notebook explores the following assumptions using visual diagnostics:
+| Assumption | Diagnostic used | What is assessed |
+|---|---|---|
+| Linearity | Scatter plot and regression line | Whether the relationship is approximately linear |
+| Normality of residuals | Residual histogram and Q-Q plot | Whether residuals are approximately normally distributed |
+| Homoscedasticity | Residuals-versus-fitted plot | Whether residual variance is reasonably constant |
+| Independence | Study design and residual-pattern review | Whether observations can reasonably be treated as independent |
 
-- **Linearity:** Pair plots and the regression plot are used to assess whether the relationship between Radio and Sales is approximately linear.
-- **Normality of residuals:** A residual histogram and Q-Q plot are used to assess whether residuals are approximately normally distributed.
-- **Homoscedasticity:** A residuals-versus-fitted-values plot is used to check whether residual spread is reasonably consistent.
-- **Independence of observations:** The residual plot is inspected for visible patterns. A residual plot alone cannot conclusively establish independence; this also depends on how the data was collected.
+These plots help identify potential issues; they do not prove that every assumption is satisfied. In particular, independence depends substantially on how the data was collected and cannot be established from a residual plot alone.
 
-Based on the visual checks documented in the notebook, the assumptions appear reasonably supported for this analysis.
+## 7. Repository Structure
 
-## Repository Contents
+```text
+Simple-linear-regression/
+├── README.md
+├── Simple linear regression.ipynb
+└── marketing_sales_data.csv
+```
 
-- `Simple linear regression.ipynb` – Jupyter Notebook containing the analysis, code, visualizations, model output, and interpretation.
-- `README.md` – Project overview, methodology, and key findings.
+- **Notebook:** Full Python workflow, visualisations, OLS output, and interpretation.
+- **CSV:** Dataset used by the notebook.
+- **README:** Project question, methods, results, and instructions.
 
-## How to Run the Notebook
+## 8. How to Run
 
-1. Clone or download this repository.
-2. Install the required Python libraries:
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ankitt994/Simple-linear-regression.git
+   cd Simple-linear-regression
+   ```
+
+2. Install the required libraries:
 
    ```bash
    pip install pandas matplotlib seaborn statsmodels jupyter
    ```
 
-3. Make sure the dataset file, `marketing_sales_data.csv`, is available on your computer.
-4. Update the CSV file path in the notebook to match its location.
-5. Open and run the notebook in Jupyter Notebook or JupyterLab.
+3. Open the notebook:
 
-**Note:** The notebook currently references a local Windows file path. The dataset is not documented as part of this repository, so you will need access to the CSV file separately.
+   ```bash
+   jupyter notebook
+   ```
 
-## Conclusion
+4. In the notebook, update the CSV loading cell to use the repository-relative path:
 
-This project demonstrates how Simple Linear Regression can be used to investigate a business relationship, estimate a regression equation, interpret coefficients, evaluate statistical significance, and check key model assumptions.
+   ```python
+   data = pd.read_csv("marketing_sales_data.csv")
+   ```
 
-The analysis finds a statistically significant positive association between Radio promotion budget and Sales in the dataset. However, **association does not establish causation**. Other factors—such as TV and social media spending, influencer type, industry, and campaign characteristics—may also affect sales. Further analysis using multiple regression and additional data would be useful before making budget-allocation decisions.
+5. Run the notebook cells from top to bottom.
 
-## Learning Source
+## 9. Key Learnings
 
-This project was completed as part of the **Google Advanced Data Analytics Professional Certificate** learning journey on Coursera, in a guided lab focused on Simple Linear Regression.
+- How simple linear regression models the relationship between one predictor and one continuous target.
+- How to interpret regression coefficients in a business context.
+- How OLS output, p-values, and confidence intervals support statistical inference.
+- Why residual diagnostics are important when evaluating a regression model.
+- Why statistical association should not automatically be interpreted as causation.
+
+## 10. Scope & Limitations
+
+- This is a **simple** linear regression with one predictor, not a multiple regression model.
+- The analysis does not control for TV promotion, social media spend, influencer category, or other possible confounding factors.
+- The model's statistical relationship should not be treated as a causal estimate or a complete marketing budget recommendation.
+- The project is a guided learning exercise completed as part of the **Google Advanced Data Analytics Professional Certificate** learning journey on Coursera.
+
+---
+
+**Author:** [Ankit Tripathi](https://github.com/ankitt994)  
+**Repository:** [Simple-linear-regression](https://github.com/ankitt994/Simple-linear-regression)
